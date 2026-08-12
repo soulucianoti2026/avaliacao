@@ -1,17 +1,21 @@
-import 'package:avaliacao/controllers/productcontroler.dart';
 import 'package:avaliacao/models/product.dart';
-
 import 'package:flutter/material.dart';
 
 class ProductCard extends StatelessWidget {
   const ProductCard({
-    super.key, required this.product, required this.isFavorite, this.onPressed,
+    super.key,
+    required this.product,
+    required this.isFavorite,
+    this.onPressed,
   });
 
   final Product product;
   final bool isFavorite;
-  final void Function()? onPressed;
+  final VoidCallback? onPressed;
 
+  String _formatPrice(double value) {
+    return 'R\$ ${value.toStringAsFixed(2).replaceAll('.', ',')}';
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -48,11 +52,8 @@ class ProductCard extends StatelessWidget {
                 ),
                 const SizedBox(height: 4),
                 Text(
-                  formatPrice(product.price),
-                  style: const TextStyle(
-                    fontSize: 14,
-                    color: Colors.black54,
-                  ),
+                  _formatPrice(product.price),
+                  style: const TextStyle(fontSize: 14, color: Colors.black54),
                 ),
               ],
             ),
@@ -69,5 +70,3 @@ class ProductCard extends StatelessWidget {
     );
   }
 }
-
-
